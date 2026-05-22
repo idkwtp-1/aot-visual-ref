@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "aesthetic": "dark parchment, leather, medieval military, NOT glassmorphism",
+  "palette": {
+    "background_dark": "#1a1208",
+    "parchment": "#c8a96e",
+    "wall_hp_green": "#4caf50",
+    "titan_skin": "#c8b89a",
+    "jet_black_attr": "#2d2d2d",
+    "crimson_attr": "#8b1a1a",
+    "gold_attr": "#b8860b",
+    "sky_blue_attr": "#4a7fa5",
+    "silver_attr": "#8c8c8c"
+  },
+  "ui": {
+    "ap_circle": "bottom-center, white number in dark circle",
+    "hand_cards": "bottom strip, 5 cards, leftmost = leader",
+    "wall_hp_bar": "bottom of field, green, next to gate structure"
+  },
+  "assets": {
+    "hud_overview": "ui/hud_overview.png",
+    "titan_roaming": "titans/roaming.png"
+    ...
+  }
+}
