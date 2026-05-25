@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AoT Tactics Visual Reference</title>
+    <style>
+        :root {
+            --bg-dark: #1a1208;
+            --parchment: #c8a96e;
+            --gold: #b8860b;
+            --crimson: #8b1a1a;
+            --jet-black: #2d2d2d;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--parchment);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        h1 {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .manifest-info {
+            background-color: var(--jet-black);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--parchment);
+            margin-top: 15px;
+            font-size: 0.9em;
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .manifest-info a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .manifest-info a:hover {
+            text-decoration: underline;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            background-color: var(--jet-black);
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .filename {
+            padding: 10px;
+            font-size: 0.8em;
+            text-align: center;
+            background: rgba(0,0,0,0.7);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Modal for full size image */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #modal img {
+            max-width: 95%;
+            max-height: 95%;
+            border: 2px solid var(--gold);
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid var(--gold);
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+            font-size: 0.8em;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AoT Tactics Visual Reference</h1>
+    <p>Visual assets and UI specifications for the Reconstruction project</p>
+    <div class="manifest-info">
+        <strong>Metadata:</strong> <a href="manifest.json">manifest.json</a> | 
+        <span>Aesthetic: dark parchment, leather, medieval military</span>
+    </div>
+</header>
+
+<div class="gallery" id="gallery">
+    <!-- Images will be populated here -->
+</div>
+
+<div id="modal" onclick="this.style.display='none'">
+    <img id="modal-img" src="" alt="Full size view">
+</div>
+
+<footer>
+    &copy; 2026 AoT Tactics RECONSTRUCTION - Visual Reference Gallery
+</footer>
+
+<script>
+    const images = [
+        "Screenshot 2026-05-12 163932.png",
+        "Screenshot 2026-05-12 163946.png",
+        "Screenshot 2026-05-12 163951.png",
+        "Screenshot 2026-05-12 163955.png",
+        "Screenshot 2026-05-12 164005.png",
+        "Screenshot 2026-05-12 164026.png",
+        "Screenshot 2026-05-12 164034.png",
+        "Screenshot 2026-05-12 164049.png",
+        "Screenshot 2026-05-12 164117.png",
+        "Screenshot 2026-05-12 164135.png",
+        "Screenshot 2026-05-12 164147.png",
+        "Screenshot 2026-05-12 164211.png",
+        "Screenshot 2026-05-12 164223.png",
+        "Screenshot 2026-05-12 164310.png",
+        "Screenshot 2026-05-12 164318.png",
+        "Screenshot 2026-05-12 164350.png",
+        "Screenshot 2026-05-12 164408.png",
+        "Screenshot 2026-05-12 164427.png",
+        "Screenshot 2026-05-12 164448.png",
+        "Screenshot 2026-05-12 164818.png",
+        "Screenshot 2026-05-12 164835.png",
+        "Screenshot 2026-05-12 164854.png",
+        "Screenshot 2026-05-12 164905.png",
+        "Screenshot 2026-05-12 164911.png",
+        "Screenshot 2026-05-12 170311.png",
+        "Screenshot 2026-05-12 170347.png",
+        "Screenshot 2026-05-12 172030.png",
+        "Screenshot 2026-05-12 172907.png",
+        "Screenshot 2026-05-12 172911.png",
+        "Screenshot 2026-05-12 172917.png",
+        "Screenshot 2026-05-12 172921.png",
+        "Screenshot 2026-05-12 172947.png",
+        "Screenshot 2026-05-12 172954.png",
+        "Screenshot 2026-05-12 173028.png",
+        "Screenshot 2026-05-12 173150.png",
+        "Screenshot 2026-05-12 173156.png",
+        "Screenshot 2026-05-12 173203.png",
+        "Screenshot 2026-05-12 173207.png",
+        "Screenshot 2026-05-12 173606.png",
+        "Screenshot 2026-05-12 174325.png",
+        "Screenshot 2026-05-12 174330.png"
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+
+    images.forEach(imgSrc => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.onclick = () => {
+            modalImg.src = imgSrc;
+            modal.style.display = 'flex';
+        };
+
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = imgSrc;
+        img.loading = "lazy";
+
+        const label = document.createElement('div');
+        label.className = 'filename';
+        label.textContent = imgSrc.replace('Screenshot ', '').replace('.png', '');
+
+        item.appendChild(img);
+        item.appendChild(label);
+        gallery.appendChild(item);
+    });
+</script>
+
+</body>
+</html>
